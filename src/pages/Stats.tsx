@@ -1,7 +1,7 @@
 import type React from "react";
-import type { StatsProps } from "../interfaces/Stats.Props";
+import type { StatsProps } from "../interfaces/propses/Stats.Props";
 
-const Stats = ({tasks}: StatsProps): React.JSX.Element =>
+const Stats = ({ tasks }: StatsProps): React.JSX.Element =>
     <main className="container">
         <h1>Статистика</h1>
         <div className="stats">

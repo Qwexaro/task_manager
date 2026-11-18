@@ -1,0 +1,35 @@
+import { useState } from "react";
+import type { TaskFormProps } from "../interfaces/propses/Task.Form.Props";
+
+function TaskForm({ addTask }: TaskFormProps): React.JSX.Element {
+
+    const [input, setInput] = useState('');
+
+    const handleSubmit = (e: React.FormEvent) => {
+
+        e.preventDefault();
+
+        if (!input.trim()) return;
+
+        addTask(input);
+
+        setInput('');
+
+    };
+
+    return (
+        <div>
+            <form onSubmit={handleSubmit}>
+                <input
+                    type="text"
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    placeholder="Add a new task..."
+                />
+                <button type="submit">Add</button>
+            </form>
+        </div>
+    );
+}
+
+export default TaskForm;

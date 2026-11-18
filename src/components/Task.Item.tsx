@@ -1,4 +1,4 @@
-import type { TaskItemProps } from "../interfaces/Task.Item.Props";
+import type { TaskItemProps } from "../interfaces/propses/Task.Item.Props";
 
 const TaskItem = ({ task, removeTask, toggleTask }: TaskItemProps): React.JSX.Element =>
     <div className="task-item">
