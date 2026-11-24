@@ -5,15 +5,19 @@ function TaskForm({ addTask }: TaskFormProps): React.JSX.Element {
 
     const [input, setInput] = useState('');
 
+    const [priority, setPriority] = useState('Средний');
+
     const handleSubmit = (e: React.FormEvent) => {
 
         e.preventDefault();
 
         if (!input.trim()) return;
 
-        addTask(input);
+        addTask(input, priority);
 
         setInput('');
+
+        setPriority('Средний');
 
     };
 
@@ -26,6 +30,13 @@ function TaskForm({ addTask }: TaskFormProps): React.JSX.Element {
                     onChange={(e) => setInput(e.target.value)}
                     placeholder="Add a new task..."
                 />
+
+                <select value={priority} onChange={e => setPriority(e.target.value)}>
+                    <option value="Низкий">Низкий</option>
+                    <option value="Средний">Средний</option>
+                    <option value="Высокий">Высокий</option>
+                </select>
+
                 <button type="submit">Add</button>
             </form>
         </div>

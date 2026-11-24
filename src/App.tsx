@@ -16,8 +16,8 @@ function App() {
     localStorage.setItem('tasks', JSON.stringify(tasks));
   }, [tasks]);
 
-  const addTask = (title: string) => {
-    setTasks([...tasks, { id: Date.now(), title, completed: false }]);
+  const addTask = (title: string, priority: string) => {
+    setTasks([...tasks, { id: Date.now(), title, completed: false, priority }]);
   };
 
   const toggleTask = (id: number) => {
@@ -32,6 +32,10 @@ function App() {
     setTasks(tasks.filter((task: Task) => task.id !== id));
   };
 
+  const updateTask = (id: number, newTitle: string) => {
+    setTasks(tasks.map(task => task.id === id ? { ...task, title: newTitle } : task));
+  };
+
   return (
     <>
       <Navbar />
@@ -44,10 +48,11 @@ function App() {
               addTask={addTask}
               toggleTask={toggleTask}
               removeTask={removeTask}
+              updateTask={updateTask}
             />
           }
         />
-        <Route path="/stats" element={<Stats tasks={tasks}/>} />
+        <Route path="/stats" element={<Stats tasks={tasks} />} />
       </Routes>
     </>
   );

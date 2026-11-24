@@ -8,4 +8,6 @@ export interface TaskItemProps {
 
     removeTask: (id: number) => void;
 
+    updateTask: (id: number, newTitle: string) => void;
+
 }

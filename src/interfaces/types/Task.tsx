@@ -6,4 +6,6 @@ export interface Task {
 
     completed: boolean;
 
+    priority: string;
+
 }

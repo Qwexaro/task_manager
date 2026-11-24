@@ -1,5 +1,5 @@
 export interface TaskFormProps {
 
-    addTask: (title: string) => void;
+    addTask: (title: string, priority: string) => void;
 
 }
