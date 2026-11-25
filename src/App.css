@@ -1,4 +1,4 @@
-/* Базовый сброс и шрифты */
+/* 1. Базовый сброс и шрифты */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -11,9 +11,19 @@ body {
   background-color: #f4f6f9;
   color: #1e293b;
   line-height: 1.5;
+  display: block; /* Перебивает стандартный flex из index.css Vite */
+  min-height: 100vh;
 }
 
-/* Навигация (Navbar) */
+#root {
+  width: 100%;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* 2. Навигация (Navbar) */
 nav {
   background-color: #ffffff;
   border-bottom: 1px solid #e2e8f0;
@@ -47,11 +57,12 @@ nav a:hover {
   color: #2563eb;
 }
 
-/* Основной контейнер (Home и Stats) */
+/* 3. Основной контейнер (Home и Stats) */
 .container {
   max-width: 680px;
   margin: 2.5rem auto;
   padding: 0 1rem;
+  text-align: left;
 }
 
 .container h1 {
@@ -60,17 +71,27 @@ nav a:hover {
   color: #0f172a;
 }
 
-/* Форма добавления задачи (TaskForm) */
-form {
+/* 4. Форма добавления задачи (TaskForm) */
+form,
+.task-form {
   display: flex;
+  align-items: center;
   gap: 0.75rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.25rem;
+  background-color: #ffffff;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }
 
-form input[type="text"] {
+form input[type="text"],
+.task-form input {
   flex: 1;
-  padding: 0.75rem 1rem;
-  font-size: 1rem;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #1e293b;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   background-color: #ffffff;
@@ -78,14 +99,29 @@ form input[type="text"] {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-form input[type="text"]:focus {
+form input[type="text"]:focus,
+.task-form input:focus {
   border-color: #2563eb;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
-form button[type="submit"] {
-  padding: 0.75rem 1.5rem;
-  font-size: 1rem;
+form select,
+.task-form select {
+  padding: 0.65rem 0.85rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  outline: none;
+  cursor: pointer;
+}
+
+form button[type="submit"],
+.task-form button {
+  padding: 0.65rem 1.25rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: #ffffff;
   background-color: #2563eb;
@@ -95,11 +131,90 @@ form button[type="submit"] {
   transition: background-color 0.2s ease;
 }
 
-form button[type="submit"]:hover {
+form button[type="submit"]:hover,
+.task-form button:hover {
   background-color: #1d4ed8;
 }
 
-/* Список задач (TaskList) */
+/* 5. Поиск и кнопки фильтров (Все / Активные / Завершенные) */
+.search {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #1e293b;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+}
+
+.search:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Контейнер кнопок фильтрации */
+.filters,
+.container > div:has(button) {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.filters button,
+.container > div:has(button) button {
+  padding: 0.45rem 0.95rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #475569;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filters button:hover,
+.container > div:has(button) button:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.filters button.active,
+.container > div:has(button) button.active {
+  background-color: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+/* 6. Бейдж приоритета */
+.priority {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.priority.Low {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.priority.Medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.priority.High {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* 7. Список задач (TaskList) */
 .task-list {
   display: flex;
   flex-direction: column;
@@ -115,13 +230,15 @@ form button[type="submit"]:hover {
   border: 1px dashed #cbd5e1;
 }
 
-/* Карточка задачи (TaskItem) */
+/* 8. Карточка задачи (TaskItem) */
 .task-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
+  min-height: 68px;
   background-color: #ffffff;
-  padding: 1rem 1.25rem;
+  padding: 0.85rem 1.25rem;
   border-radius: 10px;
   border: 1px solid #e2e8f0;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
@@ -133,27 +250,61 @@ form button[type="submit"]:hover {
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
 }
 
-.task-item span {
+.task-item-content {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.task-title {
   font-size: 1rem;
   font-weight: 500;
   color: #1e293b;
   word-break: break-word;
-  padding-right: 1rem;
 }
 
-/* Стиль для выполненной задачи */
+.task-edit-input {
+  flex: 1;
+  min-width: 120px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #1e293b;
+  border: 1px solid #2563eb;
+  border-radius: 6px;
+  background-color: #ffffff;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.task-edit-select {
+  padding: 0.45rem 0.65rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+  font-weight: 500;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #ffffff;
+  outline: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
 .task-item.completed {
   background-color: #f8fafc;
 }
 
-.task-item.completed span {
+.task-item.completed .task-title {
   text-decoration: line-through;
   color: #94a3b8;
 }
 
-/* Кнопки внутри TaskItem */
-.task-item div {
+.task-item-actions {
   display: flex;
+  align-items: center;
   gap: 0.5rem;
   flex-shrink: 0;
 }
@@ -165,35 +316,47 @@ form button[type="submit"]:hover {
   border-radius: 6px;
   border: none;
   cursor: pointer;
+  white-space: nowrap;
   transition: background-color 0.2s ease, opacity 0.2s ease;
 }
 
-/* Первая кнопка: Готово / Вернуть */
-.task-item button:first-child {
+.btn-edit {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+.btn-edit:hover {
+  background-color: #bfdbfe;
+}
+
+.btn-toggle,
+.btn-save {
   background-color: #dcfce7;
   color: #15803d;
 }
-
-.task-item button:first-child:hover {
+.btn-toggle:hover,
+.btn-save:hover {
   background-color: #bbf7d0;
 }
 
-.task-item.completed button:first-child {
+.task-item.completed .btn-toggle {
   background-color: #e2e8f0;
   color: #475569;
 }
+.task-item.completed .btn-toggle:hover {
+  background-color: #cbd5e1;
+}
 
-/* Вторая кнопка: Удалить */
-.task-item button:last-child {
+.btn-delete,
+.btn-cancel {
   background-color: #fee2e2;
   color: #b91c1c;
 }
-
-.task-item button:last-child:hover {
+.btn-delete:hover,
+.btn-cancel:hover {
   background-color: #fecaca;
 }
 
-/* Страница статистики (Stats) */
+/* 9. Страница статистики (Stats) */
 .stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -230,20 +393,24 @@ form button[type="submit"]:hover {
   font-weight: 500;
 }
 
-/* Адаптивность для мобильных экранов */
-@media (max-width: 540px) {
+/* 10. Адаптивность */
+@media (max-width: 580px) {
   .stats {
     grid-template-columns: 1fr;
   }
 
   .task-item {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 0.75rem;
   }
 
-  .task-item div {
+  .task-item-content,
+  .task-item-actions {
     width: 100%;
+  }
+
+  .task-item-actions {
     justify-content: flex-end;
   }
 }

@@ -10,6 +10,11 @@ export interface HomeProps {
 
     removeTask: (id: number) => void;
 
-    updateTask: (id: number, newTitle: string) => void;
+    updateTask: (id: number, newTitle: string, newPriority: string) => void;
 
 }
+
+
+// I had an experience with having a bug in my front-end web project but with the help 
+// of tests written by me i managed to catch it
+// 

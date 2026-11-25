@@ -32,9 +32,16 @@ function App() {
     setTasks(tasks.filter((task: Task) => task.id !== id));
   };
 
-  const updateTask = (id: number, newTitle: string) => {
-    setTasks(tasks.map(task => task.id === id ? { ...task, title: newTitle } : task));
+  const updateTask = (id: number | string, newTitle: string, newPriority: string) => {
+    setTasks(
+      tasks.map((task) =>
+        task.id === id
+          ? { ...task, title: newTitle, priority: newPriority }
+          : task
+      )
+    );
   };
+
 
   return (
     <>

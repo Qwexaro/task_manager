@@ -8,6 +8,6 @@ export interface TaskListProps {
 
     toggleTask: (id: number) => void;
 
-    updateTask: (id: number, newTitle: string) => void;
+    updateTask: (id: number, newTitle: string, newPriority: string) => void;
 
 }
