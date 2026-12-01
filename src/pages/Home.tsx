@@ -1,19 +1,22 @@
 import TaskForm from "../components/Task.Form";
 import type { HomeProps } from "../interfaces/propses/Home.Props";
 import TaskList from "../components/Task.List";
-import { useState } from "react";
+import React, { useState } from "react";
+import type { Task } from "../interfaces/types/Task";
 
-const Home = ({ tasks, addTask, toggleTask, removeTask, updateTask }: HomeProps) => {
+const Home = ({ tasks, addTask, toggleTask, removeTask, updateTask }: HomeProps): React.JSX.Element => {
+    
     const [filter, setFilter] = useState<'all' | 'active' | 'completed'>('all');
+    
     const [search, setSearch] = useState('');
 
-    const filteredTask = tasks.filter(task => {
-        const matchesStatus =
+    const filteredTask: Task[] = tasks.filter(task => {
+        const matchesStatus: boolean =
             filter === 'active' ? !task.completed :
                 filter === 'completed' ? task.completed :
                     true;
 
-        const matchesSearch = task.title
+        const matchesSearch: boolean = task.title
             .toLowerCase()
             .includes(search.trim().toLowerCase());
 
