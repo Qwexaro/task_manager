@@ -1,13 +1,13 @@
 import TaskForm from "../components/Task.Form";
-import type { HomeProps } from "../interfaces/propses/Home.Props";
 import TaskList from "../components/Task.List";
 import React, { useState } from "react";
 import type { Task } from "../interfaces/types/Task";
+import { useTasks } from "../context/Task.Context";
 
-const Home = ({ tasks, addTask, toggleTask, removeTask, updateTask }: HomeProps): React.JSX.Element => {
-    
+const Home = (): React.JSX.Element => {
+    const { tasks, toggleTask, removeTask, updateTask } = useTasks();
+
     const [filter, setFilter] = useState<'all' | 'active' | 'completed'>('all');
-    
     const [search, setSearch] = useState('');
 
     const filteredTask: Task[] = tasks.filter(task => {
@@ -26,7 +26,7 @@ const Home = ({ tasks, addTask, toggleTask, removeTask, updateTask }: HomeProps)
     return (
         <main className="container">
             <h1>Мои задачи</h1>
-            <TaskForm addTask={addTask} />
+            <TaskForm />
             <input
                 type="text"
                 className="search"

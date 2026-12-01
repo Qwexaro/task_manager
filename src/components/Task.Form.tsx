@@ -1,24 +1,21 @@
+import type React from "react";
 import { useState } from "react";
-import type { TaskFormProps } from "../interfaces/propses/Task.Form.Props";
+import { useTasks } from "../context/Task.Context";
 
-function TaskForm({ addTask }: TaskFormProps): React.JSX.Element {
+function TaskForm(): React.JSX.Element {
+    const { addTask } = useTasks();
 
     const [input, setInput] = useState('');
-
     const [priority, setPriority] = useState('Medium');
 
     const handleSubmit = (e: React.FormEvent) => {
-
         e.preventDefault();
 
         if (!input.trim()) return;
 
-        addTask(input, priority);
-
+        addTask(input.trim(), priority);
         setInput('');
-
         setPriority('Medium');
-
     };
 
     return (
