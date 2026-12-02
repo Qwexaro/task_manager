@@ -5,7 +5,7 @@ import type { Task } from "../interfaces/types/Task";
 import { useTasks } from "../context/Task.Context";
 
 const Home = (): React.JSX.Element => {
-    const { tasks, toggleTask, removeTask, updateTask } = useTasks();
+    const { tasks, toggleTask, removeTask, updateTask, toggleFavorite } = useTasks();
 
     const [filter, setFilter] = useState<'all' | 'active' | 'completed'>('all');
     const [search, setSearch] = useState('');
@@ -59,6 +59,7 @@ const Home = (): React.JSX.Element => {
                 removeTask={removeTask}
                 toggleTask={toggleTask}
                 updateTask={updateTask}
+                toggleFavorite={toggleFavorite}
             />
         </main>
     );

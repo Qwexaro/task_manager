@@ -7,6 +7,8 @@ const Navbar = (): React.JSX.Element =>
         <div>
             <Link to="/">Главная</Link>
             <Link to="/stats">Статистика</Link>
+            <Link to="/favorite">Избранные</Link>
+            <Link to="/hide">Скрытые</Link>
         </div>
     </nav>
 

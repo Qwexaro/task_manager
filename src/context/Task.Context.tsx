@@ -21,7 +21,7 @@ export function TaskProvider({ children }: { children: React.ReactNode }): React
     const addTask = (title: string, priority: string) => {
         setTasks((prev) => [
             ...prev,
-            { id: Date.now(), title, completed: false, priority },
+            { id: Date.now(), title, completed: false, priority, isFavorite: false },
         ]);
     };
 
@@ -45,8 +45,16 @@ export function TaskProvider({ children }: { children: React.ReactNode }): React
         );
     };
 
+    const toggleFavorite = (id: number) => {
+        setTasks((prev) =>
+            prev.map((task) =>
+                task.id === id ? { ...task, isFavorite: !task.isFavorite } : task
+            )
+        );
+    }
+
     return (
-        <TaskContext.Provider value={{ tasks, addTask, removeTask, toggleTask, updateTask }}>
+        <TaskContext.Provider value={{ tasks, addTask, removeTask, toggleTask, updateTask,  toggleFavorite }}>
             {children}
         </TaskContext.Provider>
     );

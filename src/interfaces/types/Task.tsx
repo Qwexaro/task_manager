@@ -8,4 +8,6 @@ export interface Task {
 
     priority: string;
 
+    isFavorite: boolean;
+
 }

@@ -4,6 +4,8 @@ import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Stats from './pages/Stats';
 import { TaskProvider } from './context/Task.Context';
+import Favorite from './pages/Favorite';
+import Hide from './pages/Hide';
 
 function App() {
   return (
@@ -12,6 +14,8 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/stats" element={<Stats />} />
+        <Route path="/favorite" element={<Favorite />} />
+        <Route path="/hide" element={<Hide />} />
       </Routes>
     </TaskProvider>
   );

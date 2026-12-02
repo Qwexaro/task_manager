@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { TaskItemProps } from "../interfaces/propses/Task.Item.Props";
 
-const TaskItem = ({ task, removeTask, toggleTask, updateTask }: TaskItemProps): React.JSX.Element => {
+const TaskItem = ({ task, removeTask, toggleTask, updateTask, toggleFavorite }: TaskItemProps): React.JSX.Element => {
     const [newTitle, setNewTitle] = useState(task.title);
     const [newPriority, setNewPriority] = useState(task.priority);
     const [isEditing, setIsEditing] = useState(false);
@@ -58,6 +58,13 @@ const TaskItem = ({ task, removeTask, toggleTask, updateTask }: TaskItemProps): 
                             {task.completed ? "Вернуть" : "Готово"}
                         </button>
                         <button className="btn-delete" onClick={() => removeTask(task.id)}>Удалить</button>
+                        <button
+                            className={`btn-favorite ${task.isFavorite ? "active" : ""}`}
+                            onClick={() => toggleFavorite(task.id)}
+                        >
+                            {task.isFavorite ? "Убрать из избранного" : "В избранное"}
+                        </button>
+
                     </div>
                 </>
             )}

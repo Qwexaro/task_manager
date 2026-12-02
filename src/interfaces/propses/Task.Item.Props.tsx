@@ -10,4 +10,6 @@ export interface TaskItemProps {
 
     updateTask: (id: number, newTitle: string, newPriority: string) => void;
 
+    toggleFavorite: (id: number) => void;
+
 }
