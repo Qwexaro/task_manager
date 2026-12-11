@@ -10,13 +10,18 @@ const Favorite = (): React.JSX.Element => {
     const [filter] = useState<'all' | 'active' | 'completed'>('all');
 
     const filteredTask: Task[] = tasks.filter(task => {
+
+        if (task.isHidden) return false;
+
         const matchesStatus: boolean =
             filter === 'active' ? !task.completed :
                 filter === 'completed' ? task.completed :
                     true;
 
         return matchesStatus && task.isFavorite;
+
     });
+
 
     return (
         <main className="container">

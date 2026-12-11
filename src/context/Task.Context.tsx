@@ -21,7 +21,7 @@ export function TaskProvider({ children }: { children: React.ReactNode }): React
     const addTask = (title: string, priority: string) => {
         setTasks((prev) => [
             ...prev,
-            { id: Date.now(), title, completed: false, priority, isFavorite: false },
+            { id: Date.now(), title, completed: false, priority, isFavorite: false, isHidden: false },
         ]);
     };
 
@@ -51,23 +51,28 @@ export function TaskProvider({ children }: { children: React.ReactNode }): React
                 task.id === id ? { ...task, isFavorite: !task.isFavorite } : task
             )
         );
-    }
+    };
+
+    const toggleHidden = (id: number) => {
+        setTasks((prev) =>
+            prev.map((task) =>
+                task.id === id ? { ...task, isHidden: !task.isHidden } : task
+            )
+        );
+    };
 
     return (
-        <TaskContext.Provider value={{ tasks, addTask, removeTask, toggleTask, updateTask,  toggleFavorite }}>
+        <TaskContext.Provider
+            value={{ tasks, addTask, removeTask, toggleTask, updateTask, toggleFavorite, toggleHidden }}
+        >
             {children}
         </TaskContext.Provider>
     );
 }
 
-
 // eslint-disable-next-line react-refresh/only-export-components
 export function useTasks(): TaskContextType {
-
     const context = useContext(TaskContext);
-
     if (!context) throw new Error('useTasks must be used within a TaskProvider');
-
     return context;
-
 }

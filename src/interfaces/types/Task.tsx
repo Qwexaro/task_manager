@@ -10,4 +10,6 @@ export interface Task {
 
     isFavorite: boolean;
 
+    isHidden: boolean;
+
 }

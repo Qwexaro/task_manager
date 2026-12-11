@@ -3,23 +3,33 @@ import type { TaskItemProps } from "../interfaces/propses/Task.Item.Props";
 import { useTasks } from "../context/Task.Context";
 
 const TaskItem = ({ task }: TaskItemProps): React.JSX.Element => {
-    const { removeTask, toggleTask, updateTask, toggleFavorite } = useTasks();
+
+    const { removeTask, toggleTask, updateTask, toggleFavorite, toggleHidden } = useTasks();
 
     const [newTitle, setNewTitle] = useState(task.title);
+
     const [newPriority, setNewPriority] = useState(task.priority);
+
     const [isEditing, setIsEditing] = useState(false);
 
     const handleSave = () => {
+
         if (newTitle.trim() === "") return;
 
         updateTask(task.id, newTitle.trim(), newPriority);
+
         setIsEditing(false);
+
     };
 
     const handleCancel = () => {
+
         setNewTitle(task.title);
+
         setNewPriority(task.priority);
+
         setIsEditing(false);
+
     };
 
     return (
@@ -66,6 +76,12 @@ const TaskItem = ({ task }: TaskItemProps): React.JSX.Element => {
                             onClick={() => toggleFavorite(task.id)}
                         >
                             {task.isFavorite ? "Убрать из избранного" : "В избранное"}
+                        </button>
+                        <button
+                            className="btn-hide"
+                            onClick={() => toggleHidden(task.id)}
+                        >
+                            {task.isHidden ? "Вернуть в список" : "Скрыть задачу"}
                         </button>
                     </div>
                 </>

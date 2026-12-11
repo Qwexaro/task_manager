@@ -14,4 +14,6 @@ export interface TaskContextType {
 
     toggleFavorite: (id: number) => void;
 
+    toggleHidden: (id: number) => void;
+
 }
