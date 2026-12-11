@@ -1,134 +1,151 @@
-/* 1. Базовый сброс и шрифты */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-    Ubuntu, Cantarell, sans-serif;
-  background-color: #f4f6f9;
-  color: #1e293b;
-  line-height: 1.5;
-  display: block; /* Перебивает стандартный flex из index.css Vite */
-  min-height: 100vh;
-}
-
-#root {
-  width: 100%;
-}
-
-::-webkit-scrollbar {
-  display: none;
-}
-
-/* 2. Навигация (Navbar) */
+/* Навигация (Navbar) */
 nav {
-  background-color: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid #e2e8f0;
-  padding: 1rem 2rem;
+  padding: 0 max(1.5rem, calc((100% - 920px) / 2));
+  height: 64px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 nav h2 {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.2rem;
+  font-weight: 800;
   color: #2563eb;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.4px;
+  display: flex;
+  align-items: center;
 }
 
 nav div {
   display: flex;
-  gap: 1.5rem;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 nav a {
   text-decoration: none;
   color: #475569;
+  font-size: 0.925rem;
   font-weight: 500;
-  transition: color 0.2s ease;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 nav a:hover {
-  color: #2563eb;
+  background-color: #f1f5f9;
+  color: #0f172a;
 }
 
-/* 3. Основной контейнер (Home и Stats) */
+nav a.active {
+  background-color: #eff6ff;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* Основной контейнер */
 .container {
-  max-width: 680px;
-  margin: 2.5rem auto;
-  padding: 0 1rem;
+  max-width: 720px;
+  margin: 2.25rem auto 4rem;
+  padding: 0 1.25rem;
   text-align: left;
 }
 
 .container h1 {
   font-size: 1.75rem;
-  margin-bottom: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  margin-bottom: 1.25rem;
   color: #0f172a;
 }
 
-/* 4. Форма добавления задачи (TaskForm) */
+/* Форма добавления задачи (TaskForm) */
 form,
 .task-form {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
   margin-bottom: 1.25rem;
   background-color: #ffffff;
-  padding: 1rem;
-  border-radius: 10px;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  padding: 0.85rem;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 
 form input[type="text"],
 .task-form input {
   flex: 1;
-  padding: 0.65rem 0.9rem;
+  height: 42px;
+  padding: 0 0.9rem;
   font-size: 0.95rem;
   font-family: inherit;
-  color: #1e293b;
+  color: #0f172a;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
-  background-color: #ffffff;
+  background-color: #f8fafc;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+form input[type="text"]::placeholder,
+.task-form input::placeholder {
+  color: #94a3b8;
 }
 
 form input[type="text"]:focus,
 .task-form input:focus {
+  background-color: #ffffff;
   border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
 form select,
 .task-form select {
-  padding: 0.65rem 0.85rem;
-  font-size: 0.95rem;
+  height: 42px;
+  padding: 0 2rem 0 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 500;
   font-family: inherit;
-  color: #1e293b;
+  color: #0f172a;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
-  background-color: #ffffff;
+  background-color: #f8fafc;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
   outline: none;
   cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+form select:focus,
+.task-form select:focus {
+  background-color: #ffffff;
+  border-color: #2563eb;
 }
 
 form button[type="submit"],
 .task-form button {
-  padding: 0.65rem 1.25rem;
-  font-size: 0.95rem;
+  height: 42px;
+  padding: 0 1.25rem;
+  font-size: 0.925rem;
   font-weight: 600;
+  font-family: inherit;
   color: #ffffff;
   background-color: #2563eb;
-  border: none;
+  border: 1px solid #2563eb;
   border-radius: 8px;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
 form button[type="submit"]:hover,
@@ -136,77 +153,95 @@ form button[type="submit"]:hover,
   background-color: #1d4ed8;
 }
 
-/* 5. Поиск и кнопки фильтров (Все / Активные / Завершенные) */
+form button[type="submit"]:active,
+.task-form button:active {
+  transform: scale(0.98);
+}
+
+/* Поиск и кнопки фильтров */
 .search {
   width: 100%;
-  padding: 0.65rem 1rem;
-  margin-bottom: 1rem;
-  font-size: 0.95rem;
+  height: 42px;
+  padding: 0 0.95rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.925rem;
   font-family: inherit;
   color: #1e293b;
   background-color: #ffffff;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search::placeholder {
+  color: #94a3b8;
 }
 
 .search:focus {
   border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
-/* Контейнер кнопок фильтрации */
 .filters,
-.container > div:has(button) {
+.container>div:has(button) {
   display: flex;
-  gap: 0.5rem;
-  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.35rem;
 }
 
 .filters button,
-.container > div:has(button) button {
-  padding: 0.45rem 0.95rem;
+.container>div:has(button) button {
+  height: 36px;
+  padding: 0 0.95rem;
   font-size: 0.875rem;
   font-weight: 500;
+  font-family: inherit;
   color: #475569;
   background-color: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.15s ease;
 }
 
 .filters button:hover,
-.container > div:has(button) button:hover {
-  border-color: #2563eb;
-  color: #2563eb;
+.container>div:has(button) button:hover {
+  border-color: #cbd5e1;
+  background-color: #f8fafc;
+  color: #0f172a;
 }
 
 .filters button.active,
-.container > div:has(button) button.active {
+.container>div:has(button) button.active {
   background-color: #2563eb;
   color: #ffffff;
   border-color: #2563eb;
+  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
 }
 
-/* 6. Бейдж приоритета */
+/* Бейдж приоритета */
 .priority {
-  display: inline-block;
-  padding: 4px 8px;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
   border-radius: 6px;
   font-size: 12px;
   font-weight: 600;
+  letter-spacing: 0.2px;
   flex-shrink: 0;
 }
 
 .priority.Low {
-  background: #d1fae5;
-  color: #047857;
+  background: #dcfce7;
+  color: #15803d;
 }
 
 .priority.Medium {
   background: #fef3c7;
-  color: #92400e;
+  color: #b45309;
 }
 
 .priority.High {
@@ -214,83 +249,57 @@ form button[type="submit"]:hover,
   color: #b91c1c;
 }
 
-/* 7. Список задач (TaskList) */
+/* Список задач */
 .task-list {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.85rem;
 }
 
-.container > p {
+.container>p {
   text-align: center;
   color: #64748b;
+  font-size: 0.95rem;
   background-color: #ffffff;
-  padding: 2rem;
-  border-radius: 10px;
+  padding: 2.5rem 1.5rem;
+  border-radius: 12px;
   border: 1px dashed #cbd5e1;
 }
 
-/* 8. Карточка задачи (TaskItem) */
+/* Карточка задачи (TaskItem) */
 .task-item {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  min-height: 68px;
+  flex-direction: column;
+  gap: 0.85rem;
   background-color: #ffffff;
-  padding: 0.85rem 1.25rem;
-  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  border-radius: 12px;
   border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
 .task-item:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  border-color: #cbd5e1;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
 }
 
 .task-item-content {
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex: 1;
-  min-width: 0;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  width: 100%;
 }
 
 .task-title {
-  font-size: 1rem;
+  font-size: 1.02rem;
   font-weight: 500;
-  color: #1e293b;
+  line-height: 1.45;
+  color: #0f172a;
+  overflow-wrap: break-word;
   word-break: break-word;
-}
-
-.task-edit-input {
-  flex: 1;
-  min-width: 120px;
-  padding: 0.45rem 0.75rem;
-  font-size: 0.95rem;
-  font-family: inherit;
-  color: #1e293b;
-  border: 1px solid #2563eb;
-  border-radius: 6px;
-  background-color: #ffffff;
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-}
-
-.task-edit-select {
-  padding: 0.45rem 0.65rem;
-  font-size: 0.9rem;
-  font-family: inherit;
-  font-weight: 500;
-  color: #1e293b;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  background-color: #ffffff;
-  outline: none;
-  cursor: pointer;
-  flex-shrink: 0;
 }
 
 .task-item.completed {
@@ -302,163 +311,228 @@ form button[type="submit"]:hover,
   color: #94a3b8;
 }
 
-.task-item-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+/* Режим редактирования внутри карточки */
+.task-edit-input {
+  flex: 1;
+  min-width: 120px;
+  height: 38px;
+  padding: 0 0.75rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #1e293b;
+  border: 1px solid #2563eb;
+  border-radius: 7px;
+  background-color: #ffffff;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.task-edit-select {
+  height: 38px;
+  padding: 0 0.65rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  font-weight: 500;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background-color: #ffffff;
+  outline: none;
+  cursor: pointer;
   flex-shrink: 0;
 }
 
+/* Кнопки действий в карточке */
+.task-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #f1f5f9;
+}
+
 .task-item button {
-  padding: 0.45rem 0.85rem;
-  font-size: 0.875rem;
+  height: 32px;
+  padding: 0 0.8rem;
+  font-family: inherit;
+  font-size: 0.825rem;
   font-weight: 500;
-  border-radius: 6px;
-  border: none;
+  border-radius: 7px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #475569;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.2s ease, opacity 0.2s ease;
+  transition: all 0.15s ease;
 }
 
-.btn-edit {
-  background-color: #dbeafe;
-  color: #1d4ed8;
-}
-.btn-edit:hover {
-  background-color: #bfdbfe;
-}
-
-.btn-toggle,
+/* Сохранить (в режиме редактирования) */
 .btn-save {
-  background-color: #dcfce7;
+  margin-right: auto;
+  background-color: #ecfdf5;
   color: #15803d;
+  border-color: #bbf7d0;
+  font-weight: 600;
 }
-.btn-toggle:hover,
+
 .btn-save:hover {
-  background-color: #bbf7d0;
+  background-color: #dcfce7;
+  border-color: #86efac;
+  color: #166534;
+}
+
+/* Готово / Вернуть */
+.task-item:not(.completed) .btn-toggle {
+  background-color: #16a34a;
+  color: #ffffff;
+  border-color: #16a34a;
+  font-weight: 600;
+}
+
+.task-item:not(.completed) .btn-toggle:hover {
+  background-color: #15803d;
 }
 
 .task-item.completed .btn-toggle {
-  background-color: #e2e8f0;
+  background-color: #f1f5f9;
   color: #475569;
-}
-.task-item.completed .btn-toggle:hover {
-  background-color: #cbd5e1;
+  border-color: #cbd5e1;
 }
 
+.task-item.completed .btn-toggle:hover {
+  background-color: #e2e8f0;
+  color: #1e293b;
+}
+
+/* Изменить */
+.btn-edit {
+  background-color: #f8fafc;
+  color: #334155;
+  border-color: #cbd5e1;
+}
+
+.btn-edit:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+/* Прижимаем «Удалить» и «В избранное» к правому краю */
+.task-item-actions button:nth-last-child(2) {
+  margin-left: auto;
+}
+
+/* Удалить / Отмена */
 .btn-delete,
 .btn-cancel {
+  background-color: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.btn-delete:hover,
+.btn-cancel:hover {
   background-color: #fee2e2;
   color: #b91c1c;
 }
-.btn-delete:hover,
-.btn-cancel:hover {
-  background-color: #fecaca;
+
+/* Избранное */
+.btn-favorite,
+.task-item-actions button:last-child {
+  background-color: #fffbeb;
+  color: #b45309;
+  border-color: #fde68a;
 }
 
-/* 9. Страница статистики (Stats) */
+.btn-favorite:hover,
+.task-item-actions button:last-child:hover {
+  background-color: #fef3c7;
+  color: #854d0e;
+}
+
+/* Страница статистики (Stats) */
 .stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
 }
 
-.stats > div {
+.stats>div {
   background-color: #ffffff;
-  padding: 1.5rem;
+  padding: 1.5rem 1.25rem;
   border-radius: 12px;
   border: 1px solid #e2e8f0;
   text-align: center;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
 }
 
 .stats h2 {
-  font-size: 2.25rem;
+  font-size: 2.15rem;
   font-weight: 700;
   color: #2563eb;
   margin-bottom: 0.25rem;
 }
 
-.stats > div:nth-child(2) h2 {
+.stats>div:nth-child(2) h2 {
   color: #d97706;
 }
 
-.stats > div:nth-child(3) h2 {
+.stats>div:nth-child(3) h2 {
   color: #16a34a;
 }
 
 .stats p {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: #64748b;
   font-weight: 500;
 }
 
-/* 10. Адаптивность */
-@media (max-width: 580px) {
+/* Адаптивность для мобильных устройств */
+@media (max-width: 640px) {
+  nav {
+    height: auto;
+    padding: 0.85rem 1rem;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  nav div {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  nav a {
+    font-size: 0.85rem;
+    padding: 0.35rem 0.65rem;
+  }
+
+  form,
+  .task-form {
+    flex-wrap: wrap;
+  }
+
+  form input[type="text"],
+  .task-form input {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  form select,
+  .task-form select,
+  form button[type="submit"],
+  .task-form button {
+    flex: 1;
+  }
+
   .stats {
     grid-template-columns: 1fr;
   }
 
-  .task-item {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.75rem;
+  .btn-save,
+  .task-item-actions button:nth-last-child(2) {
+    margin-left: 0;
+    margin-right: 0;
   }
-
-  .task-item-content,
-  .task-item-actions {
-    width: 100%;
-  }
-
-  .task-item-actions {
-    justify-content: flex-end;
-  }
-}
-
-/* 8. Карточка задачи (TaskItem) */
-.task-item {
-  display: flex;
-  flex-direction: column; /* Располагаем контент и кнопки друг под другом */
-  align-items: stretch;
-  gap: 0.85rem;
-  background-color: #ffffff;
-  padding: 1rem 1.25rem;
-  border-radius: 10px;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.task-item:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-}
-
-/* Верхняя строка: текст задачи + бейдж приоритета */
-.task-item-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  width: 100%;
-}
-
-.task-title {
-  font-size: 1.05rem;
-  font-weight: 500;
-  line-height: 1.45;
-  color: #1e293b;
-  overflow-wrap: break-word;
-  word-break: normal; /* Не разрывает короткие слова по буквам */
-}
-
-/* Нижняя строка: кнопки действий */
-.task-item-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end; /* Выравнивание кнопок по правому краю */
-  gap: 0.5rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid #f1f5f9; /* Тонкая разделительная линия */
 }

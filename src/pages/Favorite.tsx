@@ -5,10 +5,10 @@ import { useTasks } from "../context/Task.Context";
 import type { Task } from "../interfaces/types/Task";
 
 const Favorite = (): React.JSX.Element => {
-    const { tasks, toggleTask, removeTask, updateTask, toggleFavorite } = useTasks();
+    const { tasks } = useTasks();
 
     const [filter] = useState<'all' | 'active' | 'completed'>('all');
-    
+
     const filteredTask: Task[] = tasks.filter(task => {
         const matchesStatus: boolean =
             filter === 'active' ? !task.completed :
@@ -21,13 +21,7 @@ const Favorite = (): React.JSX.Element => {
     return (
         <main className="container">
             <h1>Мои избранные задачи</h1>
-            <TaskList
-                tasks={filteredTask}
-                removeTask={removeTask}
-                toggleTask={toggleTask}
-                updateTask={updateTask}
-                toggleFavorite={toggleFavorite}
-            />
+            <TaskList tasks={filteredTask} />
         </main>
     );
 }

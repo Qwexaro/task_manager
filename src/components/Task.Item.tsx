@@ -1,7 +1,10 @@
 import { useState } from "react";
 import type { TaskItemProps } from "../interfaces/propses/Task.Item.Props";
+import { useTasks } from "../context/Task.Context";
 
-const TaskItem = ({ task, removeTask, toggleTask, updateTask, toggleFavorite }: TaskItemProps): React.JSX.Element => {
+const TaskItem = ({ task }: TaskItemProps): React.JSX.Element => {
+    const { removeTask, toggleTask, updateTask, toggleFavorite } = useTasks();
+
     const [newTitle, setNewTitle] = useState(task.title);
     const [newPriority, setNewPriority] = useState(task.priority);
     const [isEditing, setIsEditing] = useState(false);
@@ -9,7 +12,7 @@ const TaskItem = ({ task, removeTask, toggleTask, updateTask, toggleFavorite }: 
     const handleSave = () => {
         if (newTitle.trim() === "") return;
 
-        updateTask(task.id, newTitle, newPriority);
+        updateTask(task.id, newTitle.trim(), newPriority);
         setIsEditing(false);
     };
 
@@ -64,7 +67,6 @@ const TaskItem = ({ task, removeTask, toggleTask, updateTask, toggleFavorite }: 
                         >
                             {task.isFavorite ? "Убрать из избранного" : "В избранное"}
                         </button>
-
                     </div>
                 </>
             )}
