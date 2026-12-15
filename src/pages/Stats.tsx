@@ -1,5 +1,5 @@
 import type React from "react";
-import { useTasks } from "../context/Task.Context"; // Проверьте точное имя файла контекста
+import { useTasks } from "../context/Task.Context";
 
 const Stats = (): React.JSX.Element => {
     const { tasks } = useTasks();
